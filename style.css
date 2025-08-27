@@ -1,0 +1,114 @@
+body {
+    margin: 0;
+    background-color: rgb(20,20,20);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.calculator-wrapper {
+    background-color: rgb(30,30,30);
+    border: 2px solid rgb(195,0,82);
+    border-radius: 20px;
+    padding: 50px 20px 20px 20px; 
+    position: relative;
+    box-sizing: border-box;
+    width: 420px;
+    max-width: 95vw;
+}
+
+.header-text {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 14px;
+    color: rgb(195,0,82);
+    font-weight: bold;
+}
+
+.display {
+    background-color: rgb(20,20,20);
+    color: white;
+    padding: 20px 10px;
+    border: 2px solid rgb(195,0,82);
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.formula {
+    font-size: 25px;
+    color: rgb(150,150,150);
+    text-align: right;
+    min-height: 30px;
+}
+
+.main-display {
+    font-size: 60px;
+    font-weight: bold;
+    text-align: right;
+    min-height: 70px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    font-size: 35px;
+    font-weight: bold;
+    padding: 20px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(40,40,40);
+    color: white;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+button.special {
+    background-color: rgb(195,0,82);
+}
+
+button.light {
+    background-color: rgb(70,70,70);
+}
+
+/* Hover Ellipse */
+button:hover::after {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    top: -10%;
+    left: -10%;
+}
+
+/* Click Ellipse Animation */
+button::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+    pointer-events: none;
+}
+
+button:active::before {
+    width: 300%;
+    height: 300%;
+    opacity: 0;
+    transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+}
